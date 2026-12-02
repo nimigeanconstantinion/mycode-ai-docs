@@ -9,7 +9,13 @@ Cursul „AI toolkit — Java”. Lucrezi agentic: nu scrii cod de mână, agent
 4. rulezi TU „Gata când”, cu comenzile și codurile din `PASI.md`;
 5. citești diff-ul și decizi.
 
-Nu editezi cod. Dacă ceva e greșit, îi spui agentului ce e greșit și de ce. Repari regula din piesă sau din hartă, nu doar linia din cod, și rulezi aceeași probă într-o sesiune nouă.
+Nu editezi cod. De la pasul 4 codul backend îl scrie un subagent, `endpoint-builder`, iar `reviewer` îl verifică; sesiunea principală doar orchestrează: dă sarcina, citește raportul, decide. Ea scrie și întreține piesele (hartă, skill-uri, agenți), cod niciodată. Dacă ceva e greșit, îi spui ce e greșit și de ce. Repari regula din piesă sau din hartă, nu doar linia din cod, și rulezi aceeași probă într-o sesiune nouă.
+
+## Ce a făcut agentul (nu din raportul lui)
+- `git log --oneline` și `git show --stat <hash>`, din terminalul tău;
+- raportul lui comparat cu `git log` și cu `mvn verify` rulat de tine;
+- „Gata când” din `PASI.md`, rulate de tine;
+- regula: **raportul nu e dovadă**. Cu skill-ul preîncărcat, rândul `Skill(spring-endpoint)` nu mai apare în sesiune: dovada că skill-ul a fost urmat sunt commit-urile cu mesajele lui.
 
 ## Un pas = un PR
 - PR în fiecare repo atins (proiectul, trusa, `mycode-plugins` de la pasul O), cu în descriere: promptul, ieșirile din „Gata când”, decizia ta.
