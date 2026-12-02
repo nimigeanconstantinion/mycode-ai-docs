@@ -240,7 +240,7 @@ Fiecare pas: **a** pasul în `online-school` (prompt simplu, fără numele piese
 
 ### O — plugin, `mycode-plugins` și CI
 - **După:** lecția nginx și lecția 15 (Pluginuri).
-- **Pe ce:** `agentic-ai-java`, `online-school`, apoi `online-library`. Pluginul nu mai stă în repo-ul de configurație: trăiește într-un repo separat pe GitHub, `mycode-plugins` (un magazin de pluginuri, structura din `plugins-store` din lecția 15), clonat ca folder `mycode-plugins` lângă `agentic-ai-java`, nu înăuntru, și folosit în CI.
+- **Pe ce:** `agentic-ai-java`, `online-school`, apoi `online-library`. Pluginul nu mai stă în repo-ul de configurație: trăiește într-un repo separat pe GitHub, `mycode-plugins` (un magazin de pluginuri, structura din `plugins-store` din lecția 15), clonat în `C:\mycode-plugins`, în afara `C:\projects-ai`, și folosit în CI.
 - **Tu, de mână** (acțiuni externe, nu prin prompt):
   - din `C:\` (în afara `C:\projects-ai`): `git clone` pe repo-ul tău `mycode-plugins` (îl ai deja creat pe GitHub; dacă nu, `gh repo create mycode-plugins --private --clone`); apoi sesiunea de lucru din `agentic-ai-java`, cu `claude --add-dir /c/mycode-plugins`;
   - după ce agentul a scris pluginul, din `mycode-plugins`: commit, `git tag v0.1.0`, `git push origin main v0.1.0`;
