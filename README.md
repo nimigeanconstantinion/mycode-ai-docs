@@ -32,10 +32,9 @@ C:\projects-ai\
     online-school\        de construit
     online-library\       de construit
   mycode-plugins\        repo separat pe GitHub: pluginul mycode-toolkit, de la pasul O
-  mycode-ai-docs\        repo separat pe GitHub: fișa ta (acest README și PASI.md); îl citești tu, nu agentul
 ```
-- Folderul de lucru e repo-ul trusei: `git clone https://github.com/nimigeanconstantinion/mycode-toolkit agentic-ai-java`.
+- Folderul de lucru e repo-ul trusei: `git clone https://github.com/nimigeanconstantinion/mycode-ai-toolkit agentic-ai-java` (numele de azi al repo-ului; îl redenumești `mycode-toolkit` la pasul 2).
 - Proiectele se clonează înăuntru, fără prefix: `git clone <url agentic-online-shop> online-shop` (la fel pentru `agentic-online-school` → `online-school`, `agentic-online-library` → `online-library`). Lista albă din `.gitignore` le ignoră.
 - Fiecare proiect are `<proiect>-api`, `-ai`, `-client`, `-ops`, `-docs`.
 - Piesele și harta se comit direct din `.claude/` și `CLAUDE.md`, fără copiere (`PASI.md`, „Unde stau piesele”). La pasul O piesele pleacă din `.claude/` în `mycode-plugins`: un repo separat pe GitHub, clonat ca folder lângă `agentic-ai-java` (nu înăuntru) și folosit din CI. Nu intră în lista albă din `.gitignore`: stă în afara folderului de lucru.
-- `mycode-ai-docs` stă în afara folderului de lucru și nu se dă agentului (fără `--add-dir`, fără copiere în `agentic-ai-java`): conține greșelile plantate și răspunsurile așteptate. Dacă agentul le citește, probele nu mai dovedesc nimic. Promptul îl scrii tu, din `PASI.md`.
+- `mycode-ai-docs` (acest repo: README și `PASI.md`) NU se clonează în `C:\projects-ai` și nici în `agentic-ai-java`. Îl citești pe GitHub sau îl clonezi în alt loc (de ex. `C:\mycode-ai-docs`). Nu se dă agentului (fără `--add-dir`, fără copiere): conține greșelile plantate și răspunsurile așteptate, iar dacă agentul le citește, probele nu mai dovedesc nimic. Promptul îl scrii tu, din `PASI.md`.
