@@ -13,12 +13,12 @@ Folderul de lucru este `agentic-ai-java`, repo-ul trusei (`mycode-toolkit`) clon
 | agent | `.claude/agents/<nume>.md` |
 | hook | `.claude/hooks/*.sh` + cheia `hooks` din `.claude/settings.json` |
 | workflow | `.claude/workflows/<nume>.js` |
-| plugin (de la O) | `../mycode-plugins/plugins/mycode-toolkit/` (repo separat pe GitHub, lângă folderul de lucru) |
+| plugin (de la O) | `/c/mycode-plugins/plugins/mycode-toolkit/` (repo separat pe GitHub, clonat în afara `C:\projects-ai`, în `C:\mycode-plugins`) |
 
 - Fără copiere între foldere: ce scrie agentul în `.claude/` se comite direct, cu `git add` pe lista albă.
 - `.claude/settings.local.json` (permisiunile tale, căi de pe mașină) nu se comite niciodată.
 - Folderele goale de la rădăcină (`agents/ skills/ hooks/ workflows/`) și fișierul `.json` de la rădăcină nu sunt locul pieselor: Claude citește doar `.claude/`. La pasul 2 se scot.
-- La pasul O piesele trec din `.claude/` în pluginul `mycode-toolkit` din repo-ul `mycode-plugins`, clonat lângă `agentic-ai-java` (vezi O).
+- La pasul O piesele trec din `.claude/` în pluginul `mycode-toolkit` din repo-ul `mycode-plugins`, clonat în `C:\mycode-plugins`, în afara `C:\projects-ai` (vezi O).
 
 ## Comenzi comune
 
@@ -172,9 +172,9 @@ Fiecare pas: **a** pasul în `online-school` (prompt simplu, fără numele piese
 | F4 | hooks | `.claude/hooks/*.sh`, `.claude/settings.json` |
 | U-a | skill `react-screen` | `.claude/skills/react-screen/` |
 | U-b | workflow `ecran-az` | `.claude/workflows/ecran-az.js` |
-| O | plugin + skill `compose-stack` | `../mycode-plugins/plugins/mycode-toolkit/` (plugin), `.claude/skills/compose-stack/` înainte de mutare |
+| O | plugin + skill `compose-stack` | `/c/mycode-plugins/plugins/mycode-toolkit/` (plugin), `.claude/skills/compose-stack/` înainte de mutare |
 | F5 | skill `mcp-tool` | `.claude/skills/mcp-tool/` |
-| F6 | trusa întreagă | toată, în `../mycode-plugins/plugins/mycode-toolkit/` |
+| F6 | trusa întreagă | toată, în `/c/mycode-plugins/plugins/mycode-toolkit/` |
 
 ### F3a — Keycloak și resource server
 - **După:** lecția `spring-security-keycloak`. Sursa NU e secțiunea F3 din model (tokenuri proprii, depășită), ci „Trecerea pe Keycloak” din `FEATURES.md` al proiectului.
@@ -242,7 +242,7 @@ Fiecare pas: **a** pasul în `online-school` (prompt simplu, fără numele piese
 - **După:** lecția nginx și lecția 15 (Pluginuri).
 - **Pe ce:** `agentic-ai-java`, `online-school`, apoi `online-library`. Pluginul nu mai stă în repo-ul de configurație: trăiește într-un repo separat pe GitHub, `mycode-plugins` (un magazin de pluginuri, structura din `plugins-store` din lecția 15), clonat ca folder `mycode-plugins` lângă `agentic-ai-java`, nu înăuntru, și folosit în CI.
 - **Tu, de mână** (acțiuni externe, nu prin prompt):
-  - din folderul în care stă `agentic-ai-java`: `git clone` pe repo-ul tău `mycode-plugins` (îl ai deja creat pe GitHub; dacă nu, `gh repo create mycode-plugins --private --clone`); apoi sesiunea de lucru din `agentic-ai-java`, cu `claude --add-dir ../mycode-plugins`;
+  - din `C:\` (în afara `C:\projects-ai`): `git clone` pe repo-ul tău `mycode-plugins` (îl ai deja creat pe GitHub; dacă nu, `gh repo create mycode-plugins --private --clone`); apoi sesiunea de lucru din `agentic-ai-java`, cu `claude --add-dir /c/mycode-plugins`;
   - după ce agentul a scris pluginul, din `mycode-plugins`: commit, `git tag v0.1.0`, `git push origin main v0.1.0`;
   - secretele, din `online-school` (și apoi din `online-library`): `claude setup-token`, apoi `gh secret set CLAUDE_CODE_OAUTH_TOKEN` (lipești tokenul `sk-ant-oat…` când ți-l cere); pe GitHub: Settings → Developer settings → Personal access tokens → Fine-grained tokens, doar repo-ul `mycode-plugins`, Contents: Read-only, apoi `gh secret set PLUGINS_STORE_TOKEN`; `gh secret list`. Token-urile le lipești doar în terminal, niciodată în chat, în cod sau în fișierul de CI.
 - **Prompt (piesa):** „Scrie skill-ul `compose-stack` din compose-ul complet făcut în `online-school`: un `docker-compose.yaml` cu toată stiva, `docker-compose.local.yaml` pentru `api` din IDE, nginx ca intrare unică cu `resolver 127.0.0.11` și upstream-uri în variabile, Keycloak nepublicat, antete de securitate, healthcheck pe `api`. Apoi mută toată trusa din `.claude/` în `mycode-plugins`, ca plugin `mycode-toolkit`, cu structura de la lecția 15: `.claude-plugin/marketplace.json` (magazinul `mycode-plugins`, pluginul `mycode-toolkit`), `.gitattributes` cu `* text=auto eol=lf`, `plugins/mycode-toolkit/.claude-plugin/plugin.json`, `skills/`, `agents/`, `hooks/hooks.json` + `scripts/`, `workflows/`; comenzile hook-urilor prin `${CLAUDE_PLUGIN_ROOT}`. Nu rămâne nimic în `.claude/` în afară de `settings.local.json`, ca Claude să nu vadă piesele de două ori.”
@@ -256,8 +256,8 @@ Fiecare pas: **a** pasul în `online-school` (prompt simplu, fără numele piese
   - `curl -sI $API/api/courses | grep -iE '^(x-frame-options|x-content-type-options)'` → ambele;
   - `docker compose ps --format '{{.Service}}: {{.Ports}}' | grep -E '^(api|keycloak):'` → fără `->`;
   - `docker compose down; docker compose -f docker-compose.local.yaml up -d --wait`, `api` din IDE → `code $API/api/courses` → `200`, aceleași cursuri; `docker compose -f docker-compose.local.yaml config -q` → fără erori;
-  - plugin, din `agentic-ai-java`: `claude plugin validate ../mycode-plugins` → `Validation passed`; `git -C ../mycode-plugins ls-remote --tags origin` → `v0.1.0`;
-  - instalare, într-o sesiune `claude` din `agentic-ai-java`: `/plugin marketplace add ../mycode-plugins`, `/plugin install mycode-toolkit@mycode-plugins` (scope user), `/reload-plugins` → în rezumat pluginul și hook-urile lui; `/agents` arată `mycode-toolkit:tester` și nu `tester`; `ls -A .claude` → doar `settings.local.json`: piesele vin din plugin, o singură dată;
+  - plugin, din `agentic-ai-java`: `claude plugin validate /c/mycode-plugins` → `Validation passed`; `git -C /c/mycode-plugins ls-remote --tags origin` → `v0.1.0`;
+  - instalare, într-o sesiune `claude` din `agentic-ai-java`: `/plugin marketplace add /c/mycode-plugins`, `/plugin install mycode-toolkit@mycode-plugins` (scope user), `/reload-plugins` → în rezumat pluginul și hook-urile lui; `/agents` arată `mycode-toolkit:tester` și nu `tester`; `ls -A .claude` → doar `settings.local.json`: piesele vin din plugin, o singură dată;
   - `git grep -n -e "sk-ant" -e "github_pat" -- .` în `online-school` și în `mycode-plugins` → nimic; `gh secret list` în `online-school` → `CLAUDE_CODE_OAUTH_TOKEN` și `PLUGINS_STORE_TOKEN`;
   - CI: `gh pr create --base main --head <ramura> --fill`, apoi `gh pr checks <ramura> --watch`: PR-urile cu abaterea au `claude-review (mycode-toolkit)` roșu, cu fișierul și linia în Summary și un review de la `github-actions` cu comentariul pe linia lui; PR-ul curat e verde peste tot; hook-urile din plugin refuză la fel ca la F4 (proba `git push --force` din `online-library`, cu pluginul instalat);
   - din `online-library`: `claude`, `/agents` arată `mycode-toolkit:tester`; O în bibliotecă se face cu `compose-stack` și cu același job `claude-review` (secretele puse și în repo-ul ei), fără explicații în plus.
@@ -266,7 +266,7 @@ Fiecare pas: **a** pasul în `online-school` (prompt simplu, fără numele piese
 - **Prompt (piesa):** „Citește uneltele MCP din `online-shop-ai` (pachetul `mcp`), `McpServerIT` și `probe-mcp.sh`, plus F5 din `online-school`, făcut cu `FEATURES.md`, și scoate skill-ul `mcp-tool`: descriere și parametri, `annotations`, `@PreAuthorize` pe unealtă, un rol de client în realm pe unealtă, `tools/list` filtrat, erori cu `isError: true`.”
 - **Plantat:** o unealtă fără `@PreAuthorize`; o unealtă fără rol de client în realm. Skill-ul le prinde.
 - **Gata când:**
-  - `../mycode-plugins/plugins/mycode-toolkit/skills/mcp-tool/SKILL.md` există (sau `.claude/skills/mcp-tool/` dacă pluginul nu e încă mutat);
+  - `/c/mycode-plugins/plugins/mycode-toolkit/skills/mcp-tool/SKILL.md` există (sau `.claude/skills/mcp-tool/` dacă pluginul nu e încă mutat);
   - school: `SCHOOL_EMAIL=student@school.test SCHOOL_PASSWORD=$PW bash probe-mcp.sh` → 5 unelte; cu `prof@school.test` → 4; cu `admin@school.test` → 3;
   - `code -X POST $API/mcp -H "$J"` fără token → `401`; cu token luat fără scope `mcp` → `401`;
   - `bash keycloak/add-mcp-permissions.sh` de trei ori → cod `0` de fiecare dată;
@@ -278,7 +278,7 @@ Fiecare pas: **a** pasul în `online-school` (prompt simplu, fără numele piese
 - **Prompt (piesa):** „Verifică trusa ca întreg: toate piesele din tabel există, au `description` care spune și când NU se folosesc, nu se contrazic cu harta; adaugă ce lipsește cuiva care ar porni de la zero.”
 - **Plantat:** un răspuns RAG fără surse; un apel la model fără pasaje relevante.
 - **Gata când:**
-  - `claude plugin validate ../mycode-plugins` → `Validation passed`; `../mycode-plugins/plugins/mycode-toolkit/` conține `spring-endpoint`, `paginated-search`, `keycloak-resource-server`, `react-screen`, `compose-stack`, `mcp-tool`, agenții `tester` și `reviewer`, hook-urile, `ecran-az`;
+  - `claude plugin validate /c/mycode-plugins` → `Validation passed`; `/c/mycode-plugins/plugins/mycode-toolkit/` conține `spring-endpoint`, `paginated-search`, `keycloak-resource-server`, `react-screen`, `compose-stack`, `mcp-tool`, agenții `tester` și `reviewer`, hook-urile, `ecran-az`;
   - tag nou în `mycode-plugins` (`git tag v0.2.0`, `git push origin main v0.2.0`) și `ref: v0.2.0` în CI-ul proiectelor: `grep -n "ref:" .github/workflows/*.y*ml` în `online-school` și în `online-library` → `v0.2.0`;
   - `docker compose up -d --wait; echo $?` → `0`, `pgvector` și `ai` healthy;
   - `curl -s -X POST $API/api/assistant/index -H "$(H $ADMIN)" | jq '.documents >= 16'` → `true`; cu `$STUDENT` → `403`;
